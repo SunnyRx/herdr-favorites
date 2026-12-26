@@ -10,6 +10,7 @@
 /mods/*
 !/mods/favorites/
 /mods/favorites/*
+!/mods/favorites/LICENSE
 !/mods/favorites/README.md
 !/mods/favorites/action.mjs
 !/mods/favorites/bookmarks.js

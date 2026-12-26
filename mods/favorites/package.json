@@ -1,6 +1,7 @@
 {
   "name": "herdr-favorites",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=22.15"

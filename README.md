@@ -2,7 +2,7 @@
 
 Bookmark the coding conversations you want to return to. Opening a bookmark focuses a live pane first. If the process has exited, Favorites can reopen the native session on its original machine and in its original directory.
 
-[中文使用指南](mods/favorites/README.md) · [How it works](RECIPE.md) · Chinese interface
+[中文使用指南](mods/favorites/README.md) · [How it works](RECIPE.md) · [MIT License](LICENSE) · Chinese interface
 
 ![Favorites showing recoverable and live-only bookmarks above active conversations, using sample data](preview.png)
 
