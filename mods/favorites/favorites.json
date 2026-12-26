@@ -1,0 +1,16 @@
+{
+  "protocol": "herdr-favorites",
+  "version": 1,
+  "files": {
+    "mod.json": "959f5e43",
+    "package.json": "fda1094e",
+    "main.js": "1f8ada6d",
+    "action.mjs": "f0906742",
+    "panel.js": "647db5fc",
+    "id.js": "509c149f",
+    "lib.js": "b64f410c",
+    "bookmarks.js": "8aac3362",
+    "session.js": "949bf122",
+    "companion.js": "f3586fee"
+  }
+}
