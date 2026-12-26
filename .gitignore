@@ -6,6 +6,7 @@
 !/RECIPE.md
 !/LICENSE
 !/preview.png
+!/preview.zh-CN.png
 !/mods/
 /mods/*
 !/mods/favorites/
@@ -15,6 +16,9 @@
 !/mods/favorites/action.mjs
 !/mods/favorites/bookmarks.js
 !/mods/favorites/companion.js
+!/mods/favorites/english.js
+!/mods/favorites/i18n.js
+!/mods/favorites/language.js
 !/mods/favorites/favorites.json
 !/mods/favorites/id.js
 !/mods/favorites/lib.js

@@ -2,12 +2,14 @@ import {View,div} from 'gpui-kit';
 import {h_flex,v_flex} from 'gpui-base';
 import {agents,appHome,checking,closeOverlay,exec,focused,nextCommand,props,readTextFile,watchFolder} from 'herdr';
 import {pluginId} from './id.js';
+import {languageButton,uiText} from './language.js';
 import {compatible,favoritesFiles,favoritesIds,parseJson} from './companion.js';
 
-export const statusName={idle:'空闲',done:'已完成',working:'工作中',blocked:'等待操作',error:'异常'};
-export const location=row=>{
+const states={idle:'空闲',done:'已完成',working:'工作中',blocked:'等待操作',error:'异常',unknown:'未知'};
+export const statusName=(state,tr)=>tr(states[state] || state || '未知');
+export const location=(row,tr)=>{
   const address=row.terminal || row.address;
-  return [address.includes('/')?address.split('/')[0]:'本机',row.space_name,row.app].filter(Boolean).join('  ·  ');
+  return [address.includes('/')?address.split('/')[0]:tr('本机'),row.space_name,row.app].filter(Boolean).join('  ·  ');
 };
 export const report=(a,byAddress)=>(byAddress.get(a.address)?.report?.title || a.title || a.address).replace(/^OC\s*\|\s*/, '').trim();
 
@@ -109,11 +111,12 @@ export class Panel extends View {
     });
   }
   controls(t,bare) {
+    const tr=uiText();
     const click=(action,id)=>(_,cx)=>{cx.stop_propagation();this.act(action,id,cx);};
     const text=(value,color=t.muted,size=12)=>div().min_w(0).truncate().text_color(color).text_size(size).child(value || '');
     const button=(action,id,label,color=t.accent)=>div().id(`${action}-${id}`).flex_none().rounded(5).px(bare?5:8).py(5).cursor_pointer()
       .text_color(color).text_size(12).hover(s=>s.bg(t.hover)).on_click(click(action,id))
-      .child(this.busy===(id||action)?'处理中…':label);
+      .child(this.busy===(id||action)?tr('处理中…'):label);
     const heading=(label,count,tools)=>h_flex().flex_none().h(38).items_center().gap(7)
       .child(text(label,t.foreground,13).font_semibold()).child(text(String(count),t.dim))
       .when(!!tools?.toolbar,el=>el.child(div().flex_1()).child(tools.toolbar));
@@ -139,11 +142,12 @@ export class Panel extends View {
       .when(!bare,el=>el.bg(t.popover))
       .child(h_flex().h(bare?32:52).px(bare?14:16).gap(10).flex_none().items_center()
         .when(bare,el=>el.child(text(title,t.foreground,12.5).font_medium()))
-        .when(!bare,el=>el.child(text(this.tidy?'会话整理':'对话收藏',t.foreground,16).font_semibold()).child(text(title,t.dim)))
-        .child(div().flex_1()).child(button('refresh','','刷新',t.muted)))
+        .when(!bare,el=>el.child(text(tr(this.tidy?'会话整理':'对话收藏'),t.foreground,16).font_semibold())
+          .when(tr.zh,e=>e.child(text(title,t.dim))))
+        .child(div().flex_1()).child(languageButton(t,tr)).child(button('refresh','',tr('刷新'),t.muted)))
       .when(!bare,el=>el.child(div().flex_none().h(1).bg(t.border)))
       .when(!!(this.note||this.problem||this.integrationNote),el=>el.child(div().text_color(this.problem?t.blocked:t.accent)
-        .text_size(12).px(14).py(8).flex_none().child(this.problem||this.note||this.integrationNote)));
-    return {text,button,heading,row,body,page};
+        .text_size(12).px(14).py(8).flex_none().child(tr(this.problem||this.note||this.integrationNote))));
+    return {text,button,heading,row,body,page,tr};
   }
 }

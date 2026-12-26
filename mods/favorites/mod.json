@@ -1,10 +1,29 @@
 {
-  "place":"none",
-  "title":"Favorites · 对话收藏",
-  "focusable":true,
-  "overlay":{"kind":"dialog","width":640,"height":560},
-  "palette":[
-    {"title":"Favorites · 打开对话收藏页","command":"tab.new","args":{"mod":"favorites","name":"对话收藏"},"words":"收藏 恢复 对话 bookmark star favorites attic"},
-    {"title":"Favorites · 快速收藏与恢复","command":"mod.open","args":{"name":"favorites"},"words":"收藏 恢复 bookmark favorites attic"}
+  "place": "none",
+  "title": "Favorites",
+  "focusable": true,
+  "overlay": {
+    "kind": "dialog",
+    "width": 640,
+    "height": 560
+  },
+  "palette": [
+    {
+      "title": "Favorites · Open tab",
+      "command": "tab.new",
+      "args": {
+        "mod": "favorites",
+        "name": "Favorites"
+      },
+      "words": "收藏 恢复 对话 bookmark star favorites attic"
+    },
+    {
+      "title": "Favorites · Quick access",
+      "command": "mod.open",
+      "args": {
+        "name": "favorites"
+      },
+      "words": "收藏 恢复 bookmark favorites attic"
+    }
   ]
 }

@@ -2,15 +2,18 @@
   "protocol": "herdr-favorites",
   "version": 1,
   "files": {
-    "mod.json": "959f5e43",
+    "mod.json": "13f77b8a",
     "package.json": "642a3389",
-    "main.js": "1f8ada6d",
-    "action.mjs": "f0906742",
-    "panel.js": "647db5fc",
+    "main.js": "52b56924",
+    "action.mjs": "f1ff41d8",
+    "panel.js": "fc6af2e7",
     "id.js": "509c149f",
-    "lib.js": "b64f410c",
+    "lib.js": "d4fe61f5",
     "bookmarks.js": "8aac3362",
     "session.js": "949bf122",
-    "companion.js": "f3586fee"
+    "companion.js": "542a5c0a",
+    "language.js": "7ee909a6",
+    "i18n.js": "fbf2e0a8",
+    "english.js": "f715445a"
   }
 }

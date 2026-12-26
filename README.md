@@ -2,7 +2,7 @@
 
 Bookmark the coding conversations you want to return to. Opening a bookmark focuses a live pane first. If the process has exited, Favorites can reopen the native session on its original machine and in its original directory.
 
-[中文使用指南](mods/favorites/README.md) · [How it works](RECIPE.md) · [MIT License](LICENSE) · Chinese interface
+[Simplified Chinese guide](mods/favorites/README.md) · [Chinese preview](preview.zh-CN.png) · [How it works](RECIPE.md) · [MIT License](LICENSE)
 
 ![Favorites showing recoverable and live-only bookmarks above active conversations, using sample data](preview.png)
 
@@ -10,16 +10,18 @@ Bookmark the coding conversations you want to return to. Opening a bookmark focu
 
 1. Use [Herdr Desktop](https://herdr.dev/) with `herdr-app`, `hc` and Node.js 22.15+ on PATH. Some native lookups need Python 3 on the machine running the agent. Tested on Windows with Herdr App 0.1.21 and Node 24. No npm install step is needed.
 2. Read the code and copy only [`mods/favorites`](mods/favorites) into the app's `mods` directory. Keep the folder name. The default destination is `~/.config/herdr-app/mods/favorites`. Use `HERDR_APP_HOME` if you customized the app home. Check for an existing installation first.
-3. Search for **Favorites** in the command palette (`Ctrl+Shift+P` or `Cmd+Shift+P`) and choose a tab or dialog. No layout or key changes are required.
+3. Search for **Favorites** in the command palette (`Ctrl+Shift+P` or `Cmd+Shift+P`) and choose **Open tab** or **Quick access**. No layout or key changes are required.
+
+English is the default. Use the language button next to **Refresh** to switch between English and Simplified Chinese. Herdr remembers the choice across AutoTidy, Favorites and History. Command palette titles stay in English and accept search terms in either language.
 
 ## What a bookmark saves
 
-Click **收藏** beside an agent. **打开** returns to the conversation. **取消收藏** removes just the bookmark. Favorites has no persistent worker and never closes terminals.
+Click **Star** beside an agent to save the conversation. Click **Open** to return to it. **Unstar** removes only the bookmark. Favorites has no persistent worker and never closes terminals.
 
 | Label | What to expect |
 | --- | --- |
-| 可恢复原会话 | Favorites has a native identifier. Reopening after exit requires the CLI, the original machine and a verifiable transcript. |
-| 仅限当前进程 | The bookmark works while the original process can still be identified. Use **重新识别** while it is alive, before closing it. |
+| Resumable | Favorites has a native identifier. Reopening after exit requires the CLI, the original machine and a verifiable transcript. |
+| Live only | The bookmark works while the original process can still be identified. Use **Retry detection** while the agent is still running. |
 
 The mod has adapters for OpenCode, Claude Code, Codex, Pi and Antigravity. Coverage varies by CLI version and history format. Pi uses a session file and its header ID. A file inferred by timing or an Antigravity title match may be uncertain. Keep important sessions open until you have verified recovery. Bookmarks do not contain a transcript or a copy of the process.
 

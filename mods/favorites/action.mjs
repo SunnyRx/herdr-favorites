@@ -1,5 +1,6 @@
 import {agent,app,detail,hc,isMain,layout,sameConversation,sameLiveAgent,sameProcess,snapshot,store} from './lib.js';
 import {identifySession,verifyNative} from './session.js';
+import {jsonReply} from './i18n.js';
 import {bookmark,hold,reopen,restore} from './bookmarks.js';
 export {launch,findLive} from './bookmarks.js';
 
@@ -45,9 +46,9 @@ export function perform(action, target, files=store(), io=system) {
 }
 
 if (isMain(import.meta.url)) {
-  try { console.log(JSON.stringify({ok:true, ...perform(...process.argv.slice(2,4))})); }
+  try { console.log(jsonReply({ok:true, ...perform(...process.argv.slice(2,4))})); }
   catch (e) {
     const message = e.status != null || e.code ? '操作未确认，请检查 Herdr 窗口、机器连接和存档文件' : e.message;
-    console.log(JSON.stringify({ok:false,message}));
+    console.log(jsonReply({ok:false,message}));
   }
 }
