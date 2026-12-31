@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtempSync, mkdirSync, rmSync, writeFileSync} from 'node:fs';
+import {mkdtempSync, mkdirSync, rmSync, statSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -160,4 +160,24 @@ test('missing workspace recreates the correct machine and ignores arbitrary stor
   assert.deepEqual(args.argv,['opencode','--session','ses_a']);
   assert.equal(launch(item,[{id:'m/sp1',machine:'m'}])[0],'tab.new');
   assert.throws(()=>launch({...item,session_id:null},[]));
+});
+
+test('a reported Pi UUID resolves only one verified file in the right directory',ctx=>{
+  const dir=mkdtempSync(join(tmpdir(),'herdr-pi-'));ctx.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const folder=join(dir,'sessions','demo');mkdirSync(folder,{recursive:true});
+  const file=join(folder,'date_'+id+'.jsonl'),t=terminal('pi');t.status.session_id=id;
+  const data=JSON.stringify({type:'session',id,cwd:'/repo'})+'\n{"type":"message"}\n';writeFileSync(file,data);
+  const run=(_t,[exe,...args])=>execFileSync(exe,args,{encoding:'utf8',env:{...process.env,PI_CODING_AGENT_DIR:dir}});
+  assert.deepEqual(identifySession(t,run,true),{session_id:file,pi_id:id});
+  writeFileSync(join(folder,'copy_'+id+'.jsonl'),data);assert.equal(identifySession(t,run,true),null);
+});
+
+test('Pi without a UUID can still suggest a unique timestamp match for bookmarks only',ctx=>{
+  const dir=mkdtempSync(join(tmpdir(),'herdr-pi-'));ctx.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const folder=join(dir,'sessions','demo');mkdirSync(folder,{recursive:true});
+  const file=join(folder,'date_'+id+'.jsonl'),t=terminal('pi');
+  writeFileSync(file,JSON.stringify({type:'session',id,cwd:'/repo'})+'\n{}\n');
+  t.status_ms=statSync(file).mtimeMs;
+  const run=(_t,[exe,...args])=>execFileSync(exe,args,{encoding:'utf8',env:{...process.env,PI_CODING_AGENT_DIR:dir}});
+  assert.deepEqual(identifySession(t,run),{session_id:file,pi_id:id});assert.equal(identifySession(t,run,true),null);
 });

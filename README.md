@@ -23,7 +23,7 @@ Click **Star** beside an agent to save the conversation. Click **Open** to retur
 | Resumable | Favorites has a native identifier. Reopening after exit requires the CLI, the original machine and a verifiable transcript. |
 | Live only | The bookmark works while the original process can still be identified. Use **Retry detection** while the agent is still running. |
 
-The mod has adapters for OpenCode, Claude Code, Codex, Pi and Antigravity. Coverage varies by CLI version and history format. Pi uses a session file and its header ID. A file inferred by timing or an Antigravity title match may be uncertain. Keep important sessions open until you have verified recovery. Bookmarks do not contain a transcript or a copy of the process.
+The mod has adapters for OpenCode, Claude Code, Codex, Pi and Antigravity. Coverage varies by CLI version and history format. When Pi reports a UUID, Favorites can locate a unique session file in the original directory and check its header ID. A file inferred by timing or an Antigravity title match may be uncertain. Keep important sessions open until you have verified recovery. Bookmarks do not contain a transcript or a copy of the process.
 
 ## Permissions and data
 
